@@ -10,8 +10,8 @@ _start:
 
 	mov rax, 1
 	mov rdi, 1
-	mov rsi, amsg
-	mov rdx, amsglen
+	mov rsi, a_msg
+	mov rdx, a_msg_len
 	syscall
 
 .parse_a:
@@ -80,8 +80,8 @@ _start:
 	xor r14, r14 ; clear sign flag
 	mov rax, 1
 	mov rdi, 1
-	mov rsi, bmsg
-	mov rdx, bmsglen
+	mov rsi, b_msg
+	mov rdx, b_msg_len
 	syscall
 
 
@@ -150,8 +150,8 @@ _start:
 ; ---- operation enter ----
 	mov rax, 1
 	mov rdi, 1
-	mov rsi, opmsg
-	mov rdx, opmsglen
+	mov rsi, op_msg
+	mov rdx, op_msg_len
 	syscall
 
 	mov rax, 0
@@ -195,8 +195,8 @@ _start:
 .op_is_invalid:
     mov rax, 1
     mov rdi, 1
-    mov rsi, invmsg
-    mov rdx, invmsglen
+    mov rsi, inv_msg
+    mov rdx, inv_msg_len
     syscall
 
     cmp bl, 10
@@ -266,17 +266,17 @@ _start:
     jmp .flush_exit
 
 section .data
-	amsg db "A="
-	amsglen equ $ - amsg
+	a_msg db "A="
+	a_msg_len equ $ - a_msg
 
-	bmsg db "B="
-	bmsglen equ $ - bmsg
+	b_msg db "B="
+	b_msg_len equ $ - b_msg
 
-	opmsg db "Enter operation (+ | -): "
-	opmsglen equ $ - opmsg
+	op_msg db "Enter operation (+ | -): "
+	op_msg_len equ $ - op_msg
 
-	invmsg db "Invalid input!", 10
-	invmsglen equ $ - invmsg
+	inv_msg db "Invalid input!", 10
+	inv_msg_len equ $ - inv_msg
 
 section .bss
     buf resb 64
